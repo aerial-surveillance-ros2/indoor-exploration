@@ -1,0 +1,100 @@
+# TIME AND SPACE COMPLEXITY ANALYSIS
+## Gamma 2 – Indoor Exploration and Search
+
+Let:
+
+V = Number of nodes in the indoor map graph.
+E = Number of connections between nodes.
+R = Number of rooms.
+D = Number of drones.
+
+### 1. Indoor Map Representation
+
+The indoor environment is represented using an adjacency-list graph.
+
+Time complexity for storing the graph: O(V + E)
+
+Space complexity: O(V + E)
+
+### 2. Route Planning – Breadth-First Search
+
+Breadth-First Search (BFS) is used to find the shortest path in an unweighted graph.
+
+Time complexity: O(V + E)
+
+Auxiliary space complexity: O(V)
+
+BFS explores reachable nodes systematically and avoids repeatedly visiting the same node.
+
+### 3. Exploration Task Selection
+
+The current implementation checks all remaining rooms and calculates a route to each reachable room.
+
+If R rooms remain, selecting a room requires approximately R route searches.
+
+Time complexity per selection: O(R(V + E))
+
+The implementation then sorts the reachable candidates, adding O(R log R) in the worst case.
+
+A future optimized implementation can use a priority queue or maintain route costs to reduce repeated work.
+
+### 4. Obstacle Detection
+
+Obstacle detection depends on the selected depth/RGB-D sensor and image-processing method.
+
+Its actual time complexity depends on:
+- Image resolution.
+- Number of sensor points.
+- Obstacle-detection algorithm.
+- Hardware and processing framework.
+
+A fixed complexity cannot be responsibly assigned before selecting and implementing the sensor-processing method.
+
+### 5. Target Detection
+
+Target detection depends on the selected computer vision model.
+
+Execution time and memory depend on:
+- Model architecture.
+- Input image resolution.
+- Model size.
+- Hardware acceleration.
+- Number of frames processed.
+
+These values must be measured during simulation testing.
+
+### 6. Multi-Drone Coordination
+
+Shared task information can be maintained using dictionaries or hash tables.
+
+Average lookup and update time: O(1)
+
+Worst-case hash-table lookup can be O(R), depending on collisions and implementation.
+
+### 7. Overall Space Complexity
+
+The graph requires O(V + E) space.
+
+Room states and task ownership require O(R) space.
+
+Detection records require O(K) space, where K is the number of stored detections.
+
+Therefore, the planning system requires:
+
+O(V + E + R + K)
+
+This excludes camera-frame buffers and the memory required by computer vision models.
+
+### 8. Optimization Considerations
+
+1. Use adjacency lists instead of an adjacency matrix for sparse indoor maps.
+2. Avoid recalculating routes unnecessarily when the map has not changed.
+3. Use efficient task allocation to prevent duplicate room assignments.
+4. Share only relevant state updates between drones.
+5. Process sensor data at an appropriate rate.
+6. Avoid storing unnecessary camera frames.
+7. Use Dijkstra or A* when route costs are weighted and the map supports them.
+
+### Conclusion
+
+BFS provides efficient route planning for the current simplified, unweighted room graph. However, overall system performance will also depend on sensor processing, target detection, communication and the actual Gazebo environment. Final time and memory performance must be benchmarked after integration.
