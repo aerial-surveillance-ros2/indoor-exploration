@@ -1,0 +1,125 @@
+# PSEUDOCODE
+## Two-Drone Indoor Exploration and Search
+
+INPUT:
+    Indoor map
+    Drone 1 and Drone 2
+    Initial drone positions
+    Room information
+    Depth/RGB-D sensor data
+    Target detection module
+
+OUTPUT:
+    Explored room information
+    Obstacle information
+    Target locations
+    Final mission report
+
+BEGIN
+
+    LOAD indoor environment map
+
+    VALIDATE rooms, corridors, doorways and boundaries
+
+    INITIALIZE Drone 1
+    INITIALIZE Drone 2
+
+    MARK all rooms as UNEXPLORED
+
+    INITIALIZE shared task table
+    INITIALIZE target detection log
+
+    IF map or starting positions are invalid THEN
+        REPORT configuration error
+        STOP
+    END IF
+
+    ASSIGN different reachable rooms to both drones
+
+    WHILE reachable unexplored rooms remain DO
+
+        FOR each available drone DO
+
+            SELECT nearest reachable unassigned room
+
+            IF a room is available THEN
+
+                ASSIGN room to drone
+
+                PLAN route from current position to destination
+
+                IF route does not exist THEN
+
+                    REPORT route blockage
+                    RELEASE or reassign the task
+
+                ELSE
+
+                    WHILE destination room is not reached DO
+
+                        CAPTURE depth/RGB-D sensor data
+
+                        DETECT nearby obstacles
+
+                        ESTIMATE obstacle distance and position
+
+                        IF planned path is clear THEN
+
+                            FOLLOW next safe route segment
+
+                        ELSE
+
+                            STOP or slow down
+
+                            UPDATE local obstacle map
+
+                            CALCULATE alternative route
+
+                            IF no safe route exists THEN
+
+                                HOLD position
+                                REPORT blockage
+                                RELEASE or reassign task
+                                EXIT navigation loop
+
+                            END IF
+
+                        END IF
+
+                    END WHILE
+
+                    IF destination is reached safely THEN
+
+                        ENTER assigned room
+
+                        PERFORM room coverage
+
+                        CAPTURE camera frames
+
+                        DETECT possible trapped civilians
+
+                        RECORD candidate target locations
+
+                        SHARE detections with other drone
+
+                        IF room coverage is complete THEN
+
+                            MARK room as EXPLORED
+
+                            UPDATE shared task table
+
+                        END IF
+
+                    END IF
+
+                END IF
+
+            END IF
+
+        END FOR
+
+    END WHILE
+
+    GENERATE final mission report
+
+END
