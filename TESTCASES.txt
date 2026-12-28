@@ -1,0 +1,67 @@
+# TEST CASES AND VALIDATION PLAN
+## Gamma 2 – Indoor Exploration and Search
+
+### Test 1: Basic Indoor Navigation
+Objective: Verify that a drone can follow a valid route between connected rooms.
+
+Expected result: The drone reaches the destination using the planned route.
+
+### Test 2: Multiple Room Exploration
+Objective: Verify that all reachable rooms are visited.
+
+Expected result: Each successfully covered room is marked as explored.
+
+### Test 3: Two-Drone Task Allocation
+Objective: Verify that two drones receive different exploration tasks.
+
+Expected result: Unnecessary duplicate room assignments are avoided.
+
+### Test 4: Obstacle Detection
+Objective: Verify that obstacles such as benches, chairs, tables and walls are detected.
+
+Expected result: The obstacle module identifies the obstruction and provides information to the navigation module.
+
+### Test 5: Blocked Route
+Objective: Verify the system response when an obstacle blocks the planned route.
+
+Expected result: The drone stops or slows down, updates local obstacle information and attempts to find an alternative safe route.
+
+### Test 6: No Safe Alternative Route
+Objective: Verify the system response when no collision-free route is available.
+
+Expected result: The drone holds position and reports the blocked task instead of making a blind turn.
+
+### Test 7: Target Detection
+Objective: Verify whether the selected target-detection module identifies possible trapped civilians.
+
+Expected result: Candidate detections are recorded with available location and confidence information.
+
+### Test 8: Communication Between Drones
+Objective: Verify that exploration status and candidate detections are shared.
+
+Expected result: Both drones maintain updated shared task information.
+
+### Test 9: Drone Unavailability
+Objective: Verify task handling when one drone becomes unavailable.
+
+Expected result: Unfinished tasks can be released and reassigned where reachable.
+
+### Test 10: Mission Completion
+Objective: Verify the final mission report.
+
+Expected result: The report contains explored rooms, unexplored or blocked rooms, candidate detections and relevant failures.
+
+## Test Evidence
+
+For each test, record:
+- Test ID.
+- Test objective.
+- Initial conditions.
+- Procedure.
+- Expected result.
+- Actual result.
+- Pass/Fail status.
+- Screenshot or simulation evidence.
+- Observations and corrective actions.
+
+Note: These are proposed test cases. They must be executed in simulation before being marked as passed.
