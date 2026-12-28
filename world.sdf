@@ -1,0 +1,25 @@
+cat > ~/classroom_model/world.sdf <<EOF
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="my_world">
+
+    <gravity>0 0 -9.8</gravity>
+
+    <model name="my_3d_model">
+      <static>true</static>
+
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file://$HOME/classroom_model/1111.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
+EOF
