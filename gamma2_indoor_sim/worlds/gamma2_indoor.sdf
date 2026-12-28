@@ -1,0 +1,94 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="gamma2_indoor">
+    <physics name="dart_physics" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="start_dock_D0">
+      <static>true</static>
+      <pose>0.6 -3.8 0.02 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.35 1.1 0.04</size></box></geometry>
+          <material>
+            <ambient>0.2 0.55 0.95 1</ambient>
+            <diffuse>0.2 0.55 0.95 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="walls_OBS_01">
+      <static>true</static>
+      <link name="walls_link">
+        <collision name="south_c"><pose>0 -4.5 0.75 0 0 0</pose><geometry><box><size>9.0 0.2 1.5</size></box></geometry></collision>
+        <visual name="south_v"><pose>0 -4.5 0.75 0 0 0</pose><geometry><box><size>9.0 0.2 1.5</size></box></geometry><material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+
+        <collision name="north_c"><pose>0 4.5 0.75 0 0 0</pose><geometry><box><size>9.0 0.2 1.5</size></box></geometry></collision>
+        <visual name="north_v"><pose>0 4.5 0.75 0 0 0</pose><geometry><box><size>9.0 0.2 1.5</size></box></geometry><material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+
+        <collision name="west_c"><pose>-4.5 0 0.75 0 0 0</pose><geometry><box><size>0.2 9.0 1.5</size></box></geometry></collision>
+        <visual name="west_v"><pose>-4.5 0 0.75 0 0 0</pose><geometry><box><size>0.2 9.0 1.5</size></box></geometry><material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+
+        <collision name="east_c"><pose>4.5 0 0.75 0 0 0</pose><geometry><box><size>0.2 9.0 1.5</size></box></geometry></collision>
+        <visual name="east_v"><pose>4.5 0 0.75 0 0 0</pose><geometry><box><size>0.2 9.0 1.5</size></box></geometry><material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+
+        <collision name="mid_horiz_c"><pose>-2.0 0.4 0.75 0 0 0</pose><geometry><box><size>4.8 0.2 1.5</size></box></geometry></collision>
+        <visual name="mid_horiz_v"><pose>-2.0 0.4 0.75 0 0 0</pose><geometry><box><size>4.8 0.2 1.5</size></box></geometry><material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+
+        <collision name="corridor_left_c"><pose>0.2 -2.6 0.75 0 0 0</pose><geometry><box><size>0.2 3.4 1.5</size></box></geometry></collision>
+        <visual name="corridor_left_v"><pose>0.2 -2.6 0.75 0 0 0</pose><geometry><box><size>0.2 3.4 1.5</size></box></geometry><material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+
+        <collision name="corridor_right_c"><pose>1.1 -2.3 0.75 0 0 0</pose><geometry><box><size>0.2 4.0 1.5</size></box></geometry></collision>
+        <visual name="corridor_right_v"><pose>1.1 -2.3 0.75 0 0 0</pose><geometry><box><size>0.2 4.0 1.5</size></box></geometry><material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="furniture_OBS_02">
+      <static>true</static>
+      <link name="furniture_link">
+        <collision name="upper_left_c"><pose>-1.8 2.4 0.45 0 0 0</pose><geometry><box><size>0.9 1.2 0.9</size></box></geometry></collision>
+        <visual name="upper_left_v"><pose>-1.8 2.4 0.45 0 0 0</pose><geometry><box><size>0.9 1.2 0.9</size></box></geometry><material><ambient>0.65 0.48 0.30 1</ambient><diffuse>0.65 0.48 0.30 1</diffuse></material></visual>
+
+        <collision name="lower_left_c"><pose>-2.1 -2.1 0.45 0 0 0</pose><geometry><box><size>0.9 1.2 0.9</size></box></geometry></collision>
+        <visual name="lower_left_v"><pose>-2.1 -2.1 0.45 0 0 0</pose><geometry><box><size>0.9 1.2 0.9</size></box></geometry><material><ambient>0.65 0.48 0.30 1</ambient><diffuse>0.65 0.48 0.30 1</diffuse></material></visual>
+
+        <collision name="lower_right_c"><pose>2.3 -2.2 0.45 0 0 0</pose><geometry><box><size>0.9 1.6 0.9</size></box></geometry></collision>
+        <visual name="lower_right_v"><pose>2.3 -2.2 0.45 0 0 0</pose><geometry><box><size>0.9 1.6 0.9</size></box></geometry><material><ambient>0.65 0.48 0.30 1</ambient><diffuse>0.65 0.48 0.30 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
