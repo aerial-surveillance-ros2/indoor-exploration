@@ -1,0 +1,134 @@
+# SWARM OF DRONES – GAMMA 2
+## INDOOR EXPLORATION AND SEARCH
+### Integrated Algorithm Design
+
+## 1. Problem Definition
+
+The objective of this project is to develop a collaborative indoor exploration and search system using two drones. The drones must explore an indoor environment consisting of multiple rooms, corridors, furniture and obstacles. They should identify possible trapped civilians, record their locations and provide information that may assist rescue teams in reaching them.
+
+The system combines indoor mapping, exploration strategy, route planning, obstacle detection and avoidance, target detection, multi-drone coordination and testing.
+
+## 2. System Inputs
+
+1. Indoor map containing rooms, corridors, doorways and boundaries.
+2. Initial positions of both drones.
+3. Room exploration status.
+4. Depth or RGB-D camera information.
+5. Obstacle positions and estimated distances.
+6. Target detection results.
+7. Drone status and shared task information.
+
+## 3. System Outputs
+
+1. Explored and unexplored room information.
+2. Route planned for each drone.
+3. Obstacle information and avoidance decisions.
+4. Possible trapped-civilian detection results.
+5. Detected target locations and confidence values.
+6. Shared exploration status.
+7. Final mission report.
+
+## 4. Integrated Algorithm
+
+### Step 1: Indoor Environment Initialization
+
+1. Load the indoor environment map.
+2. Identify rooms, corridors, doorways and boundaries.
+3. Represent the environment using a graph or suitable map representation.
+4. Initialize Drone 1 and Drone 2.
+5. Assign their starting positions.
+6. Mark all rooms as unexplored.
+
+### Step 2: Exploration Task Allocation
+
+1. Identify all reachable unexplored rooms.
+2. Divide the rooms or exploration areas between the two drones.
+3. Assign different rooms to reduce duplicate exploration.
+4. Maintain a shared task table.
+5. Update the table whenever a room is completed or a drone becomes unavailable.
+
+### Step 3: Exploration Strategy
+
+1. Each drone identifies its next assigned room.
+2. Select a reachable room based on route cost and exploration priority.
+3. Avoid assigning the same room to both drones unless cooperation is intentionally required.
+4. Continue selecting rooms until the required exploration coverage is achieved.
+
+### Step 4: Indoor Navigation and Route Planning
+
+1. Determine the drone's current position.
+2. Identify the destination room.
+3. Calculate a route through available corridors and doorways.
+4. Use a graph-search algorithm to determine a suitable path.
+5. Follow the route while continuously updating the drone's position.
+6. Recalculate the route if the existing route becomes unavailable.
+
+### Step 5: Obstacle Detection and Avoidance
+
+1. Capture the surroundings using the selected depth or RGB-D camera.
+2. Process the depth information to identify nearby obstacles.
+3. Estimate obstacle distance and relative position.
+4. Check whether the planned path is clear.
+5. If the path is clear, continue navigation.
+6. If an obstacle blocks the path, stop or slow down.
+7. Update the local obstacle information.
+8. Search for a collision-free alternative route.
+9. Consider moving around the obstacle only when a safe path is available.
+10. Consider flying above furniture only when sufficient vertical clearance has been verified.
+11. If no safe route exists, hold position and report the blockage.
+
+The system must not blindly turn in one direction because another obstacle may be present.
+
+### Step 6: Target Search and Detection
+
+1. Enter the assigned room through a valid opening.
+2. Follow the selected room-coverage strategy.
+3. Capture camera frames while exploring.
+4. Process the frames using the selected target-detection method.
+5. Identify possible trapped civilians.
+6. Record candidate detection information.
+7. Store the estimated location, timestamp and detection confidence when available.
+8. Share detection information with the other drone.
+
+### Step 7: Multi-Drone Communication and Coordination
+
+1. Share room exploration status between drones.
+2. Share discovered obstacle information.
+3. Communicate possible target locations.
+4. Prevent unnecessary duplicate exploration.
+5. Reassign unfinished tasks when a drone cannot continue.
+6. Maintain a consistent shared representation of the mission state.
+
+### Step 8: Mission Completion
+
+1. Check whether all required rooms have been explored.
+2. Check whether any rooms remain blocked or inaccessible.
+3. Verify that target detection results have been recorded.
+4. Generate the final mission report.
+5. Include explored rooms, blocked routes, possible target locations and testing observations.
+
+## 5. Algorithm Characteristics
+
+The proposed design is modular. Each major function can be developed and tested independently before integration.
+
+- Exploration module: selects unexplored rooms.
+- Navigation module: plans and updates routes.
+- Obstacle module: detects obstacles and checks safe paths.
+- Target-search module: processes camera information.
+- Coordination module: shares tasks and discoveries.
+- Testing module: validates the integrated system.
+
+## 6. Implementation Status
+
+This is the proposed integrated algorithm for the project. The algorithm is not yet a completed autonomous drone system. Actual sensor processing, navigation, target detection, ROS 2 communication and PX4 integration must be implemented and tested in the simulation environment.
+
+The RGB-D camera is a proposed sensor choice and must be confirmed based on Gazebo compatibility and testing.
+
+## 7. Safety Considerations
+
+- Do not assume that an empty-looking path is collision-free.
+- Do not assume there is sufficient space above furniture.
+- Recheck the surroundings during navigation.
+- Stop and reassess when a safe route cannot be identified.
+- Validate all algorithms in simulation before considering physical drone testing.
+- A detected person must be treated as a candidate detection until verified by the selected detection system and rescue personnel.
