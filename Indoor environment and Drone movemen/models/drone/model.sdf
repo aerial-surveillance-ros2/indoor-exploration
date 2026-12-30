@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="drone">
+
+    <!-- Visual prototype: stationary until movement is configured -->
+    <static>true</static>
+
+    <link name="body">
+
+      <!-- Main body -->
+      <visual name="main_body">
+        <geometry>
+          <box>
+            <size>0.30 0.30 0.10</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.8 1</ambient>
+          <diffuse>0.05 0.05 0.8 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Body collision -->
+      <collision name="body_collision">
+        <geometry>
+          <box>
+            <size>0.30 0.30 0.10</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Drone arms -->
+      <visual name="arm_one">
+        <pose>0 0 0 0 0 0.785</pose>
+        <geometry>
+          <box><size>0.85 0.045 0.04</size></box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_two">
+        <pose>0 0 0 0 0 -0.785</pose>
+        <geometry>
+          <box><size>0.85 0.045 0.04</size></box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Four propellers -->
+      <visual name="propeller_front_left">
+        <pose>0.30 0.30 0.07 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.9 0.1 0.1 1</ambient>
+          <diffuse>0.9 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="propeller_front_right">
+        <pose>0.30 -0.30 0.07 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.8 0.1 1</ambient>
+          <diffuse>0.1 0.8 0.1 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="propeller_back_left">
+        <pose>-0.30 0.30 0.07 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.8 0.1 1</ambient>
+          <diffuse>0.1 0.8 0.1 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="propeller_back_right">
+        <pose>-0.30 -0.30 0.07 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.9 0.1 0.1 1</ambient>
+          <diffuse>0.9 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>
