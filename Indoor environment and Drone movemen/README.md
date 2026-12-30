@@ -51,6 +51,8 @@ The objective is to establish a functional simulation environment that serves as
 ---
 
 ## 🏗️ Simulation Environment
+<img width="1280" height="800" alt="oo" src="https://github.com/user-attachments/assets/2eef52cf-ea26-4b7e-ab5d-79134dfb1c09" />
+
 
 A custom indoor environment was developed using Simulation Description Format (SDF).
 
