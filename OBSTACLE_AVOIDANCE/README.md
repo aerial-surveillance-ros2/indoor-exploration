@@ -1,76 +1,96 @@
-# Obstacle Avoidance
+# Obstacle Detection and Avoidance
 
 Part of the **DROWN SWARM – Indoor Exploration and Search System**
 
 ## 1. Overview
 
-This module focuses on identifying obstacles in an indoor environment and developing basic obstacle-handling logic to support safe drone navigation.
+This module focuses on identifying obstacles in an indoor environment and developing a basic obstacle-handling approach for safe drone navigation.
 
-## 2. Assigned Responsibility
+## 2. Assigned Responsibilities
 
 - Identify obstacles in the sample indoor environment.
-- Study obstacle detection and handling approaches.
-- Develop an initial obstacle-detection prototype.
-- Explore safe movement decisions based on obstacle distance and available clearance.
+- Study obstacle-detection and avoidance approaches.
+- Develop an initial Python obstacle-detection prototype.
+- Process LiDAR sensor measurements.
+- Evaluate available directions based on measured distances.
 
 ## 3. Work Completed
 
 ### Environment Inspection
-- Opened and inspected the existing classroom environment in Gazebo.
+- Inspected the classroom environment in Gazebo.
 - Identified walls, tables, chairs and benches.
-- Documented navigation concerns associated with furniture, narrow gaps and overhead clearance.
+- Documented navigation concerns involving furniture, narrow gaps and overhead clearance.
 
 ### Obstacle Handling Approach
-Developed an initial reactive approach:
+
+Developed a basic reactive approach:
 
 1. Check the distance to nearby obstacles.
 2. Stop if the forward path is blocked.
 3. Evaluate alternative directions.
-4. Consider available clearance before choosing a direction.
-5. Stop and reassess if no safe direction is available.
+4. Compare available clearance.
+5. Stop and reassess if no suitable direction is detected.
 
 ### Python Prototype
-Created an initial Python prototype using sample sensor readings to demonstrate basic obstacle-handling decisions.
+
+Created `obstacle_detection.py` using sample sensor readings to demonstrate basic obstacle-handling decisions.
+
+### Live LiDAR Integration
+
+- Configured a LiDAR sensor in the Gazebo test environment.
+- Verified that Gazebo publishes LiDAR scan data on `/lidar`.
+- Used `ros_gz_bridge` to transfer scan data into ROS 2.
+- Developed `lidar_obstacle_node.py` to subscribe to the ROS 2 `/lidar` topic.
+- Extracted minimum distance measurements for front, left and right sectors.
+- Implemented preliminary movement recommendations based on a configurable safe-distance threshold.
+
+**Example observed output:**
+
+```text
+Front: 4.78 m | Left: 6.96 m | Right: 6.21 m
+Path clear. Move forward.
+```
+
+The above values are observed live sensor readings from the test setup.
 
 ## 4. Experiments and Testing
 
-The prototype was tested with different sample input conditions:
+The following were tested:
 
-- Forward path clear.
-- Preferred direction available.
-- Preferred direction blocked with another alternative available.
-- Multiple alternative directions available.
-- No safe direction available.
+- Sample-data obstacle-handling decisions.
+- Gazebo LiDAR topic publication.
+- ROS 2 bridge communication.
+- Python subscription to live LiDAR scan messages.
+- Front, left and right distance extraction.
+- Preliminary movement recommendations using live measurements.
 
-The prototype demonstrated basic movement decisions using these sample inputs.
-
-**Note:** These experiments use manually assigned sample values, not actual sensor measurements.
+The Gazebo sensor pipeline was tested using headless simulation because the graphical interface experienced freezing issues when LiDAR was enabled.
 
 ## 5. Files in This Module
 
 | File | Description |
 |---|---|
-| `obstacle_detection.py` | Initial Python obstacle-detection and avoidance decision prototype. |
+| `obstacle_detection.py` | Initial sample-data obstacle-handling prototype. |
+| `lidar_obstacle_node.py` | ROS 2 Python node for processing live LiDAR scan data. |
 | `obstacle_list.md` | Inventory of identified classroom obstacles and navigation considerations. |
 
 ## 6. Current Limitations
 
-- Actual sensor data is not yet integrated.
-- The prototype is not connected to the Gazebo drone.
-- Obstacle dimensions and safe-clearance values are provisional.
-- Dynamic obstacle detection and real-time navigation have not been implemented.
-- The prototype has not been validated through actual drone simulation.
+- The live sensor pipeline has been tested with the test drone, not yet integrated with the complete team drone system.
+- Specific classroom furniture detection has not yet been independently verified.
+- Safe-distance and sector thresholds are preliminary.
+- The current node provides movement recommendations but does not directly control drone movement.
+- Complete obstacle avoidance and route-planning behaviour have not yet been validated.
 
 ## 7. Future Work
 
-- Finalize the obstacle-detection sensor approach in coordination with the team.
-- Integrate sensor data into the detection logic.
-- Test obstacle handling in the Gazebo environment.
-- Coordinate with the navigation module for route selection.
-- Validate the approach through simulation experiments.
+- Integrate the obstacle-detection node with the team's drone system.
+- Coordinate sensor and navigation interfaces with other modules.
+- Test obstacle handling against different obstacle configurations.
+- Validate safe movement decisions through simulation.
 
 ## 8. Current Status
 
-The initial obstacle inventory, handling approach and sample-data Python prototype have been completed.
+The obstacle inventory, initial sample-data prototype and preliminary live LiDAR-to-ROS 2-to-Python integration have been completed.
 
-Sensor integration, simulation testing and system-level validation remain pending.
+Integration with the complete team drone, further obstacle validation and system-level testing remain pending.
