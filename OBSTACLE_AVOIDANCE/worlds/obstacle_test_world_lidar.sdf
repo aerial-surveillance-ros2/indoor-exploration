@@ -1,0 +1,126 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="my_world">
+    <plugin filename="libgz-sim-sensors-system.so"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <gravity>0 0 -9.8</gravity>
+
+    <model name="my_3d_model">
+      <static>true</static>
+
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/nighila/thanha_classroom/1111.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <!-- Preliminary drone model -->
+    <model name="test_drone">
+      <static>true</static>
+      <pose>0 0 1 0 0 0</pose>
+
+      <link name="drone_body">
+
+        <!-- Central body -->
+        <visual name="body">
+          <geometry>
+            <box>
+              <size>0.22 0.22 0.08</size>
+            </box>
+          </geometry>
+        </visual>
+
+        <!-- Four arms -->
+        <visual name="arm_x">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.045 0.035</size>
+            </box>
+          </geometry>
+        </visual>
+
+        <visual name="arm_y">
+          <pose>0 0 0 0 0 1.5708</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.045 0.035</size>
+            </box>
+          </geometry>
+        </visual>
+
+        <!-- Four propellers -->
+        <visual name="propeller_1">
+          <pose>0.30 0 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.11</radius>
+              <length>0.025</length>
+            </cylinder>
+          </geometry>
+        </visual>
+
+        <visual name="propeller_2">
+          <pose>-0.30 0 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.11</radius>
+              <length>0.025</length>
+            </cylinder>
+          </geometry>
+        </visual>
+
+        <visual name="propeller_3">
+          <pose>0 0.30 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.11</radius>
+              <length>0.025</length>
+            </cylinder>
+          </geometry>
+        </visual>
+
+        <visual name="propeller_4">
+          <pose>0 -0.30 0.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.11</radius>
+              <length>0.025</length>
+            </cylinder>
+          </geometry>
+        </visual>
+
+        <sensor name="front_lidar" type="gpu_lidar">
+          <pose>0 0 0.08 0 0 0</pose>
+          <topic>/lidar</topic>
+          <update_rate>10</update_rate>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.1</min>
+              <max>10.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
+        </sensor>
+
+      </link>
+    </model>
+  </world>
+</sdf>
