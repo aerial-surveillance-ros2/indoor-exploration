@@ -1,0 +1,20 @@
+# Week 2 Simulation Testing and Validation – Varsha Krishnaveni
+
+## Test Cases and Observed Results
+
+| ID | Scenario | Expected Result | Observed Result | Status | Screenshot |
+| --- | --- | --- | --- | --- | --- |
+| TC-01 | Load `indoor_world.sdf` in Gazebo Harmonic | Rooms, doors, and corridors load without errors | Failed on first launch (`Error Code 14`) due to hardcoded local path; loaded properly after changing URI to `model://drone` | Pass (with fix) | `screenshots/01_world_loaded.png` |
+| TC-02 | Spawn `drone` model (`indoor_drone`) | Drone spawns cleanly in open corridor/room | Model appears intact with 4 propellers, but spawns straddling the yellow room divider wall | Fail / Issue | `screenshots/01_world_loaded.png` |
+| TC-03 | Run `scripts/drone_movement.py` across indoor waypoints | Drone moves smoothly through corridor and rooms without hitting walls | Drone cycles every ~2 s through 7 waypoints at `Z=1.2` (`(-2.0, 1.0)`, `(0.0, 1.0)`, `(2.0, 1.0)`, `(2.0, -1.0)`, `(0.0, -1.0)`, `(-2.0, -1.0)`, `(-3.0, 0.0)`), but clips repeatedly into the left blue partition wall (`partition_wall_1`) | Fail / Issue | `screenshots/03_clear_corridor.png`, `screenshots/03_movement_log.png`, `screenshots/03_wall_clip_repeat.png` |
+| TC-04 | Room selection (Neha's module) | Picks next unexplored room and updates status | Waiting on module submission | Blocked | — |
+| TC-05 | Obstacle detection & avoidance (Nighilak's `OBSTACLE_AVOIDANCE` module) | Detects obstacles and recommends safe direction | Sample-data prototype `obstacle_detection.py` output `Preferred direction is safe. Move right`; ROS 2 node `lidar_obstacle_node.py` started and subscribes to `/lidar` (front/left/right sectors), but is not yet wired to the team drone model | Pass (Prototype Only) | `screenshots/04_obstacle_test.png` |
+| TC-06 | Target detection & search (Niranjana's `YOLOv4-Tiny` module) | Detects target and logs location, or reports not found | Tested via submitted report on Gazebo classroom screenshot (`416x416`, `CONFIDENCE_THRESHOLD=0.10`, `NMS_THRESHOLD=0.4`): model loaded, but returned `No objects detected.` (`max objectness ~0.2033`, `max class score = 0.0`); target-found case and location logging not yet achieved | Fail / Issue | Report PDF (pages 10–11) |
+
+## Issues to Fix
+1. **Hardcoded user path in `worlds/indoor_world.sdf` (line 232):** Uses `file:///home/vygharajesh/gamma2_project/models/drone`, causing `Error Code 14` on other machines. Change to `model://drone` so `GZ_SIM_RESOURCE_PATH` resolves it portably.
+2. **Spawn overlap with yellow divider wall:** `indoor_drone` spawns straddling the yellow divider wall instead of centered in an open corridor or room.
+3. **Waypoint collision/clipping with `partition_wall_1`:** During `scripts/drone_movement.py`, the drone moves into/through the left blue partition wall because `SetEntityPose` sets coordinates directly (`<static>true</static>` in `model.sdf`) without collision checking, and the waypoint path overlaps the wall geometry.
+4. **Missing bridge/launch setup:** `config/` and `launch/` folders are empty; running `scripts/drone_movement.py` requires sourcing ROS 2 and manually starting `ros_gz_bridge parameter_bridge /world/default/set_pose@ros_gz_interfaces/srv/SetEntityPose`.
+5. **Obstacle node not wired to team drone (`TC-05`):** `lidar_obstacle_node.py` subscribes to ROS 2 `/lidar` (via `ros_gz_bridge`), was tested on a separate headless test drone because the Gazebo GUI froze with LiDAR enabled, and only logs movement recommendations without controlling flight; `models/drone/model.sdf` has no LiDAR sensor yet.
+6. **Target detection model and missing files (`TC-06`):** Pre-trained COCO `YOLOv4-Tiny` returns `0.0` class score on Gazebo classroom renders (missing blackboard, whiteboard, projector, and classroom desk classes). Commit the `.py` file, model weights/config, and sample image to GitHub (fixing auto-capitalized keywords, smart quotes, and `file` -> `__file__` from the report), train on labeled Gazebo images, and add target-location output.
